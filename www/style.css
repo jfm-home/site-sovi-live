@@ -32,6 +32,9 @@ p { margin: 0 0 .85em; text-wrap: pretty; max-width: 27em; }
 /* Without WebGL: the drawing in plain ink */
 .plain { position: absolute; right: 8vw; top: 50%; width: min(38vw, 62vh); translate: 0 -50%; }
 
+/* The other language */
+.tongue { position: absolute; z-index: 1; top: max(2.6vh, 1rem); right: 6vw; font: 700 1.25rem/1 "Frank Ruhl Libre", Georgia, serif; padding: .3em 0; }
+
 /* The writer */
 input { width: 100%; font: 800 clamp(2rem, 1.4rem + 2vw, 3.2rem)/1.1 "Frank Ruhl Libre", Georgia, serif; letter-spacing: -.01em; color: inherit; background: none; border: 0; border-bottom: 3px solid currentColor; border-radius: 0; padding: .1em 0 .12em; margin: 0 0 .5em; caret-color: #0a6f70; }
 input:focus-visible { outline: none; border-bottom-color: #0a6f70; box-shadow: 0 3px 0 #0a6f70; }

@@ -9,10 +9,12 @@ Claude, an AI made by Anthropic, wrote the text, the drawings and the code.
 | File | Content |
 | --- | --- |
 | `www/index.html` | the words of each scene, the sources and the open questions |
+| `www/fr/index.html` | the same page in French |
+| `www/words.js` | the words that the scripts show, in English and French |
 | `www/style.css` | the layout and the two colours of each scene |
 | `www/letters.js` | the drawings: the forms of the letter A, and the picture behind each Latin letter |
 | `www/sand.js` | the grains: WebGL 2, no library |
-| `www/card.jpg`, `www/icon.svg` | the picture for shared links, and the icon |
+| `www/card.jpg`, `www/fr/card.jpg`, `www/icon.svg` | the pictures for shared links, and the icon |
 | `www/fonts/` | two fonts, reduced to the characters that the page uses |
 
 There is no build step. To see the site on your computer:
@@ -34,3 +36,8 @@ Both fonts have the SIL Open Font License 1.1; the licences are in `www/fonts/`.
 - Frank Ruhl Libre: a subset.
 - Ox Text: a subset of Gentium Book Plus 6 by SIL. The licence reserves the name
   "Gentium" for the original, thus the subset has another name.
+
+## Languages
+
+English is at https://www.sovi.live and French at https://www.sovi.live/fr/.
+A change of the words in one page needs the same change in the other page.

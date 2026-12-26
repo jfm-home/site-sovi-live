@@ -46,29 +46,29 @@ const FORMS = {
   eyes: fill(dot(50.2, 48, 3.3), dot(60.6, 48, 3.3)),
 };
 
-// The pictures behind the Latin letters: [drawing, old name, picture, sure].
+// The pictures behind the Latin letters: [drawing, old name, sure]. Their meanings are in words.js.
 const W = 9;
 const PICTURES = {
-  A: [FORMS.ox, 'ʾalp', 'ox', true],
-  B: [stroke(W, 'M34 82 L14 82 L14 18 L86 18 L86 82 L58 82', 'M58 82 L58 52'), 'bayt', 'house', true],
-  C: [stroke(W, 'M22 92 C26 60 34 34 46 14 C58 22 72 34 88 44'), 'gaml', 'throwing stick', false],
-  D: [stroke(W, 'M24 8 L24 94', 'M24 18 L80 18 L80 84 L24 84', 'M24 51 L80 51'), 'dalt', 'door', false],
-  E: [all(stroke(W, 'M50 38 L50 66 L28 94 M50 66 L72 94', 'M16 14 L20 44 L80 44 L84 14'), fill(dot(50, 18, 12))), 'hē', 'someone calling out', true],
-  F: [stroke(W, 'M50 96 L50 44', dot(50, 26, 17)), 'waw', 'hook', true],
-  H: [stroke(W, 'M26 8 L26 92', 'M74 8 L74 92', 'M26 24 L74 24', 'M26 50 L74 50', 'M26 76 L74 76'), 'ḥēt', 'fence', false],
-  I: [stroke(W, 'M10 92 L22 58 L60 58', 'M60 58 L88 34', 'M60 58 L94 54', 'M60 58 L90 76', 'M60 58 L66 30'), 'yad', 'arm and hand', true],
-  K: [stroke(W, 'M50 94 L50 60', 'M50 62 L16 28', 'M50 62 L37 10', 'M50 62 L63 10', 'M50 62 L84 28'), 'kapp', 'palm of the hand', true],
-  L: [stroke(W, 'M36 94 L36 36 C36 4 80 4 78 34 C77 54 54 54 56 38'), 'lamd', 'ox goad', false],
-  M: [stroke(W, 'M4 60 L19 36 L35 64 L50 36 L65 64 L81 36 L96 60'), 'mēm', 'water', true],
-  N: [all(stroke(W, 'M12 30 C30 6 48 22 42 46 C36 74 58 86 70 66 C78 52 90 58 90 80'), fill(dot(14, 30, 8))), 'naḥaš', 'snake', true],
-  O: [all(stroke(W, 'M6 50 C26 18 74 18 94 50 C74 82 26 82 6 50 Z'), fill(dot(50, 50, 11))), 'ʿayn', 'eye', true],
-  P: [stroke(W, 'M6 50 C24 22 40 26 50 34 C60 26 76 22 94 50 C76 80 24 80 6 50 Z', 'M20 50 C38 56 62 56 80 50'), 'pē', 'mouth', false],
-  Q: [stroke(W, 'M50 96 L50 8', dot(50, 34, 22)), 'qōp', 'cord on a stick', false],
-  R: [all(stroke(W, 'M36 94 L36 74 C14 62 14 14 50 10 C74 8 82 28 76 40 L88 56 L75 58 C76 72 68 76 58 74 L58 94'), fill(dot(60, 36, 5))), 'raʾš', 'head', true],
-  S: [stroke(W, 'M8 30 C12 74 40 76 50 42 C60 76 88 74 92 30'), 'šin', 'bow, or teeth', false],
-  T: [stroke(W, 'M50 10 L50 90', 'M12 50 L88 50'), 'taw', 'mark', true],
-  X: [stroke(W, 'M16 12 L84 88', 'M84 12 L16 88'), '', 'a Greek addition, no picture known', false],
-  Z: [stroke(W, 'M14 34 L86 34', 'M14 66 L86 66'), 'zayin', 'weapon', false],
+  A: [FORMS.ox, 'ʾalp', true],
+  B: [stroke(W, 'M34 82 L14 82 L14 18 L86 18 L86 82 L58 82', 'M58 82 L58 52'), 'bayt', true],
+  C: [stroke(W, 'M22 92 C26 60 34 34 46 14 C58 22 72 34 88 44'), 'gaml', false],
+  D: [stroke(W, 'M24 8 L24 94', 'M24 18 L80 18 L80 84 L24 84', 'M24 51 L80 51'), 'dalt', false],
+  E: [all(stroke(W, 'M50 38 L50 66 L28 94 M50 66 L72 94', 'M16 14 L20 44 L80 44 L84 14'), fill(dot(50, 18, 12))), 'hē', true],
+  F: [stroke(W, 'M50 96 L50 44', dot(50, 26, 17)), 'waw', true],
+  H: [stroke(W, 'M26 8 L26 92', 'M74 8 L74 92', 'M26 24 L74 24', 'M26 50 L74 50', 'M26 76 L74 76'), 'ḥēt', false],
+  I: [stroke(W, 'M10 92 L22 58 L60 58', 'M60 58 L88 34', 'M60 58 L94 54', 'M60 58 L90 76', 'M60 58 L66 30'), 'yad', true],
+  K: [stroke(W, 'M50 94 L50 60', 'M50 62 L16 28', 'M50 62 L37 10', 'M50 62 L63 10', 'M50 62 L84 28'), 'kapp', true],
+  L: [stroke(W, 'M36 94 L36 36 C36 4 80 4 78 34 C77 54 54 54 56 38'), 'lamd', false],
+  M: [stroke(W, 'M4 60 L19 36 L35 64 L50 36 L65 64 L81 36 L96 60'), 'mēm', true],
+  N: [all(stroke(W, 'M12 30 C30 6 48 22 42 46 C36 74 58 86 70 66 C78 52 90 58 90 80'), fill(dot(14, 30, 8))), 'naḥaš', true],
+  O: [all(stroke(W, 'M6 50 C26 18 74 18 94 50 C74 82 26 82 6 50 Z'), fill(dot(50, 50, 11))), 'ʿayn', true],
+  P: [stroke(W, 'M6 50 C24 22 40 26 50 34 C60 26 76 22 94 50 C76 80 24 80 6 50 Z', 'M20 50 C38 56 62 56 80 50'), 'pē', false],
+  Q: [stroke(W, 'M50 96 L50 8', dot(50, 34, 22)), 'qōp', false],
+  R: [all(stroke(W, 'M36 94 L36 74 C14 62 14 14 50 10 C74 8 82 28 76 40 L88 56 L75 58 C76 72 68 76 58 74 L58 94'), fill(dot(60, 36, 5))), 'raʾš', true],
+  S: [stroke(W, 'M8 30 C12 74 40 76 50 42 C60 76 88 74 92 30'), 'šin', false],
+  T: [stroke(W, 'M50 10 L50 90', 'M12 50 L88 50'), 'taw', true],
+  X: [stroke(W, 'M16 12 L84 88', 'M84 12 L16 88'), '', false],
+  Z: [stroke(W, 'M14 34 L86 34', 'M14 66 L86 66'), 'zayin', false],
 };
 // Letters that split off later, long after the pictures.
 const FROM = { G: 'C', J: 'I', U: 'F', V: 'F', W: 'F', Y: 'F' };

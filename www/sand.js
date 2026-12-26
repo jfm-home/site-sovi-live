@@ -143,15 +143,15 @@ function sand() {
     return points;
   }
   function describe(shown) {
-    if (!shown.length) return [document.createTextNode(input.value.trim() ? 'This page knows only the Latin letters A to Z.' : 'Type a name.')];
+    if (!shown.length) return [document.createTextNode(input.value.trim() ? WORDS.foreign : WORDS.none)];
     const seen = new Set(), nodes = [];
-    for (const { letter, form: [, name, picture, sure], from } of shown) {
+    for (const { letter, form: [, name, sure], from } of shown) {
       if (seen.has(letter)) continue;
       seen.add(letter);
       const span = document.createElement('span'), strong = document.createElement('b');
       strong.textContent = letter;
-      span.append(strong, ` ${sure || !name ? '' : 'perhaps '}${picture}`);
-      if (from) { const note = document.createElement('i'); note.textContent = ` (from ${from})`; span.append(note); }
+      span.append(strong, ` ${sure || !name ? '' : WORDS.perhaps + ' '}${WORDS.pictures[from || letter]}`);
+      if (from) { const note = document.createElement('i'); note.textContent = ` (${WORDS.from(from)})`; span.append(note); }
       if (nodes.length) nodes.push(document.createTextNode(', '));
       nodes.push(span);
     }
@@ -333,7 +333,7 @@ function sand() {
     });
     item.style.left = along(+year) * 100 + '%'; item.append(link); ruler.append(item);
   }
-  function label(year) { year = Math.round(year); return year <= 0 ? `${1 - Math.min(year, 0) - (year < 0 ? 1 : 0)} BCE` : `${year} CE`; }
+  function label(year) { return WORDS.year(Math.round(year) || 1); }  // There is no year 0.
 
   const mouse = { x: 1e5, y: 1e5, push: 0, want: 0, tx: 0, ty: 0 };
   addEventListener('pointermove', e => {
