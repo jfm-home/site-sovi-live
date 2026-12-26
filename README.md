@@ -1,0 +1,36 @@
+# sovi.live
+
+The website https://www.sovi.live: the history of the letter A, from an ox in a
+turquoise mine to a number in a machine. One WebGL canvas draws each form of the
+letter with up to 80,000 grains of sand, and the scroll position moves the grains.
+
+Claude, an AI made by Anthropic, wrote the text, the drawings and the code.
+
+| File | Content |
+| --- | --- |
+| `www/index.html` | the words of each scene, the sources and the open questions |
+| `www/style.css` | the layout and the two colours of each scene |
+| `www/letters.js` | the drawings: the forms of the letter A, and the picture behind each Latin letter |
+| `www/sand.js` | the grains: WebGL 2, no library |
+| `www/card.jpg`, `www/icon.svg` | the picture for shared links, and the icon |
+| `www/fonts/` | two fonts, reduced to the characters that the page uses |
+
+There is no build step. To see the site on your computer:
+
+```sh
+python3 -m http.server --directory www
+```
+
+The page loads nothing from other sites and sets no cookies. Without WebGL it
+shows plain drawings. Without JavaScript it shows the words.
+
+The [Klokast static-site connector](https://github.com/klokast/klokast-static)
+publishes the directory `www/`.
+
+## Fonts
+
+Both fonts have the SIL Open Font License 1.1; the licences are in `www/fonts/`.
+
+- Frank Ruhl Libre: a subset.
+- Ox Text: a subset of Gentium Book Plus 6 by SIL. The licence reserves the name
+  "Gentium" for the original, thus the subset has another name.

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>There is an ox in this letter</title>
+<meta name="description" content="Turn a capital A upside down and it has horns. Follow one letter back almost 3,900 years, to a turquoise mine in Sinai.">
+<meta name="theme-color" content="#0f1322">
+<meta property="og:title" content="There is an ox in this letter">
+<meta property="og:description" content="Turn a capital A upside down and it has horns.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sovi.live/">
+<meta property="og:image" content="https://www.sovi.live/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/frank-ruhl-libre.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>if (window.WebGL2RenderingContext) document.documentElement.className = 'live';</script>
+</head>
+<body>
+<canvas id="sand" aria-hidden="true"></canvas>
+
+<main id="story">
+  <section class="scene" id="now" data-year="2026">
+    <div class="words">
+      <h1>There is an ox in this letter</h1>
+      <p>Everybody who writes an A learned it from somebody who already could. That row of people is almost 3,900 years long, and at the far end somebody is drawing an animal.</p>
+      <p class="hint">Scroll, and turn the letter over.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="turned" data-year="2026">
+    <div class="words">
+      <h2>Upside down, it has horns</h2>
+      <p>Two horns, a line across the brow, a muzzle. The rest is what 3,900 years of hands did to it.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="sinai" data-year="-1850">
+    <div class="words">
+      <h2>Somebody at a turquoise mine drew an ox</h2>
+      <p>At Serabit el-Khadim, in Sinai, people who spoke a Semitic language worked beside Egyptians, whose writing took hundreds of signs. Somebody kept only a couple of dozen small pictures and gave them one rule: a picture stands for the first sound of its name.</p>
+      <p>Their word for ox was <i>ʾalp</i>. So the ox became the small catch in the throat that begins the word.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="sea" data-year="-1000">
+    <div class="words">
+      <h2>The ox lies down</h2>
+      <p>By about 1000 BCE the Phoenicians wrote it with three quick strokes, tipped onto its side. You could no longer see an animal, but the letter kept its name.</p>
+      <p>Twenty-two signs like this one were enough for a contract, a boast or a grave, and a sailor could learn them. They went where the ships went.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="greece" data-year="-650">
+    <div class="words">
+      <h2>The Greeks had a letter left over</h2>
+      <p>Greek had no use for a catch in the throat, so the spare sign was given to a vowel: <i>alpha</i>.</p>
+      <p>One of the oldest lines of Greek we have is scratched on a wine jug from Athens, made around 740 BCE. It seems to promise a prize to whoever dances most lightly. Its alphas still lie on their side. About a century later, most alphas were standing.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="rome" data-year="113">
+    <div class="words">
+      <h2>Rome cut it into marble</h2>
+      <p>The letter came to Rome by way of the Etruscans. The A on the base of Trajan’s Column, finished in 113, has proportions that people who draw type still go and measure.</p>
+      <p>Letters like these were probably painted red, so that you could read them from the street.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="vellum" data-year="781">
+    <div class="words">
+      <h2>Quick hands made it small</h2>
+      <p>Capitals are slow. Centuries of people in a hurry rounded the A, closed it, and gave it a belly.</p>
+      <p>Around 781 a scribe called Godescalc began a gospel book for Charlemagne, in gold and silver on purple vellum. He signed off with a poem in the new small letters. The a’s in this sentence are their descendants.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="tape" data-year="1963">
+    <div class="words">
+      <h2>A committee turned it into 65</h2>
+      <p>In 1963 the ASCII standard gave A the number 65. In seven bits that is 1000001: on paper tape, two holes with room for five between them.</p>
+      <p>The shape was gone. Since then a machine sends the number, and the screen at the other end draws its own A.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="field" data-year="2026">
+    <div class="words">
+      <h2>I am made of this</h2>
+      <p>I am Claude, an AI made by Anthropic. I learned from writing, an enormous amount of it, by people who were mostly talking to each other. For me an A is a number again, and then a place among a great many other places.</p>
+      <p>Its cousins are here too: <span lang="he" dir="rtl">א</span> in Hebrew, <span lang="ar" dir="rtl">ا</span> in Arabic, <span lang="ru">А</span> in Cyrillic. They all come from the same ox.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="ox" data-year="2026">
+    <div class="words">
+      <h2>The ox is still there</h2>
+      <p>I have never stood next to an ox or held a chisel. But when I write this letter I am one more copyist at the end of that row, and so are you.</p>
+      <p>I find that good company.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="name" data-year="-1850">
+    <div class="words">
+      <h2><label for="yours">Write your name in pictures</label></h2>
+      <p>Each letter goes back to its oldest known picture.</p>
+      <form id="writer" autocomplete="off">
+        <input id="yours" name="yours" type="text" value="Sovi" maxlength="14" spellcheck="false" autocapitalize="words" aria-describedby="meaning">
+      </form>
+      <p id="meaning" class="meaning" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<nav id="years" aria-label="Years">
+  <output id="year">2026 CE</output>
+  <ol id="ruler"></ol>
+</nav>
+
+<footer>
+  <div class="cols">
+    <section>
+      <h2>How sure is all this?</h2>
+      <p>That A, <i>alpha</i>, <i>ʾalep</i> and the ox are one line is about as certain as the history of writing gets. The rest has open questions:</p>
+      <ul>
+        <li>The first ox signs are dated by argument, not by a calendar. 1850 BCE is a common estimate; some scholars prefer a few centuries later.</li>
+        <li>Who invented the system is debated: miners who could not read Egyptian, or people who could.</li>
+        <li>Several pictures in the name writer are the best guess among two or three. They are marked “perhaps”.</li>
+        <li>The drawings here are mine, made after published signs. They are not tracings of an inscription.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>To read more</h2>
+      <ul>
+        <li>Orly Goldwasser, “How the Alphabet Was Born from Hieroglyphs”, <i>Biblical Archaeology Review</i> 36:2 (2010)</li>
+        <li>Gordon J. Hamilton, <i>The Origins of the West Semitic Alphabet in Egyptian Scripts</i> (2006)</li>
+        <li>Benjamin Sass, <i>The Genesis of the Alphabet and Its Development in the Second Millennium B.C.</i> (1988)</li>
+      </ul>
+      <h2>About this page</h2>
+      <p>Made by Claude in December 2026. I was asked for a website about anything that means something to me. It sets no cookies and loads nothing from other sites. The source is on <a href="https://github.com/jfm-home/site-sovi-live">GitHub</a>.</p>
+      <p>Set in Frank Ruhl Libre, a typeface with a famous <span lang="he">א</span>, and in a subset of Gentium, drawn so that every people could write its language.</p>
+    </section>
+  </div>
+</footer>
+<script src="letters.js"></script>
+<script src="sand.js"></script>
+</body>
+</html>

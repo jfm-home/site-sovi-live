@@ -1,0 +1,87 @@
+@font-face { font-family: "Frank Ruhl Libre"; src: url(fonts/frank-ruhl-libre.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Ox Text"; src: url(fonts/ox-text-regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Ox Text"; src: url(fonts/ox-text-italic.woff2) format("woff2"); font-style: italic; font-display: swap; }
+
+/* Each scene has one ground and one ink. sand.js reads them, so the grains and the words agree. */
+#now, #turned, #field, #ox { --ground: #0f1322; --ink: #f4e6cb; }
+#sinai, #name { --ground: #dcae6c; --ink: #2b1408; }
+#sea { --ground: #0b566f; --ink: #f6ecd6; }
+#greece { --ground: #c9572b; --ink: #160d09; }
+#rome { --ground: #dfe0db; --ink: #26211f; }
+#vellum { --ground: #431736; --ink: #f3d692; }
+#tape { --ground: #f1cf45; --ink: #14120c; }
+
+* { box-sizing: border-box; }
+html { background: #0f1322; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; font: 400 clamp(1.14rem, 1rem + .5vw, 1.42rem)/1.5 "Ox Text", Georgia, serif; color: #f4e6cb; overflow-x: clip; }
+#sand { position: fixed; inset: 0; width: 100%; height: 100%; display: none; }
+.live #sand { display: block; }
+
+.scene { position: relative; min-height: 100vh; min-height: 100svh; padding: 0 6vw; background: var(--ground); color: var(--ink); display: grid; align-items: center; }
+.live .scene { height: 210vh; background: none; display: block; }
+.live #now { height: 160vh; }
+.words { width: min(31rem, 100%); }
+.live .words { width: min(31rem, 42vw); position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-bottom: 9vh; }
+h1, h2 { font-family: "Frank Ruhl Libre", Georgia, serif; font-weight: 800; letter-spacing: -.022em; line-height: .98; margin: 0 0 .42em; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 1.4rem + 5.4vw, 6.4rem); font-weight: 900; }
+h2 { font-size: clamp(2.3rem, 1.3rem + 3.2vw, 4.4rem); }
+p { margin: 0 0 .85em; text-wrap: pretty; max-width: 27em; }
+.words p:last-child { margin-bottom: 0; }
+.hint { font-style: italic; }
+
+/* Without WebGL: the drawing in plain ink */
+.plain { position: absolute; right: 8vw; top: 50%; width: min(38vw, 62vh); translate: 0 -50%; }
+
+/* The writer */
+input { width: 100%; font: 800 clamp(2rem, 1.4rem + 2vw, 3.2rem)/1.1 "Frank Ruhl Libre", Georgia, serif; letter-spacing: -.01em; color: inherit; background: none; border: 0; border-bottom: 3px solid currentColor; border-radius: 0; padding: .1em 0 .12em; margin: 0 0 .5em; caret-color: #0a6f70; }
+input:focus-visible { outline: none; border-bottom-color: #0a6f70; box-shadow: 0 3px 0 #0a6f70; }
+.meaning b { font-family: "Frank Ruhl Libre", Georgia, serif; font-weight: 800; }
+.meaning span { white-space: nowrap; }
+.meaning i { opacity: .82; }
+
+html:not(.live) #name { display: none; }
+
+/* The ruler: 3,876 years, to scale */
+#years { display: none; }
+.live #years { position: fixed; display: block; left: 6vw; right: 6vw; bottom: max(2.6vh, env(safe-area-inset-bottom)); height: 3.1rem; color: var(--now-ink, #f4e6cb); transition: opacity .4s; }
+#years.away { opacity: 0; pointer-events: none; }
+#year { position: absolute; left: 0; bottom: .9rem; font: 700 1.25rem/1 "Frank Ruhl Libre", Georgia, serif; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; will-change: transform; }
+#ruler { list-style: none; margin: 0; padding: 0; position: absolute; inset: auto 0 0; height: .7rem; border-bottom: 1px solid currentColor; }
+#ruler li { position: absolute; bottom: 0; }
+#ruler a { display: block; width: 24px; height: 24px; margin: 0 0 -8px -12px; position: relative; color: inherit; }
+#ruler a::after { content: ""; position: absolute; left: 11px; bottom: 8px; width: 1px; height: 9px; background: currentColor; }
+#ruler a:focus-visible { outline: 2px solid currentColor; }
+
+footer { position: relative; background: #2b1408; color: #f1dcb6; padding: clamp(4rem, 11vh, 8rem) 6vw; font-size: clamp(1.02rem, .95rem + .25vw, 1.18rem); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 3rem 7vw; max-width: 74rem; }
+footer h2 { font-size: 1.7rem; letter-spacing: -.01em; }
+footer h2:not(:first-child) { margin-top: 1.6em; }
+footer ul { margin: 0 0 1em; padding-left: 1.1em; }
+footer li { margin-bottom: .5em; }
+footer li::marker { color: #35a79f; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* A tall screen: the letter above, the words below it */
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  .live .words { width: auto; justify-content: flex-start; padding: 49svh 0 0; }
+  h1 { font-size: clamp(2.5rem, 11.4vw, 5rem); }
+  h2 { font-size: clamp(1.9rem, 8vw, 3.6rem); }
+  body { line-height: 1.42; }
+  .live .words p { margin-bottom: .6em; }
+  .scene:has(.plain) { padding-top: 86vw; padding-bottom: 3rem; }
+  .plain { width: 68vw; top: 8vw; right: 16vw; translate: none; }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 740px), (max-width: 760px) and (max-height: 740px) {
+  .live .words { padding-top: 40svh; font-size: .98rem; line-height: 1.36; }
+  .live h2 { font-size: 1.72rem; margin-bottom: .32em; }
+  .live #years { height: 2.2rem; } #year { font-size: 1rem; }
+}
+/* A low, wide screen */
+@media (min-aspect-ratio: 1/1) and (max-height: 640px) {
+  h1 { font-size: 2.9rem; } h2 { font-size: 2rem; } body { font-size: 1rem; }
+  .live .words { width: 45vw; padding-bottom: 2.6rem; }
+  .live #years { height: 2.2rem; } #year { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
