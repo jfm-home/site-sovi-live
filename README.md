@@ -37,6 +37,12 @@ Both fonts have the SIL Open Font License 1.1; the licences are in `www/fonts/`.
 - Ox Text: a subset of Gentium Book Plus 6 by SIL. The licence reserves the name
   "Gentium" for the original, thus the subset has another name.
 
+## A change of a script, a style or a font
+
+Cloudflare and the browsers keep these files for up to 4 hours. When you change
+one, increase the number in `?v=2` in `www/index.html`, `www/fr/index.html` and
+`www/style.css`, so that each visitor gets the new files at once.
+
 ## Languages
 
 English is at https://www.sovi.live and French at https://www.sovi.live/fr/.
