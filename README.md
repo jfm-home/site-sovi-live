@@ -29,6 +29,35 @@ shows plain drawings. Without JavaScript it shows the words.
 The [Klokast static-site connector](https://github.com/klokast/klokast-static)
 publishes the directory `www/`.
 
+## Publish a change
+
+A push alone does not change the website.
+
+1. Commit the change, and push it to the branch `main`.
+2. On your laptop, publish the newest commit:
+
+   ```sh
+   kk app static-site-sovi publish
+   ```
+3. Check the commit in service and the tunnel:
+
+   ```sh
+   kk app static-site-sovi health
+   ```
+
+When you change a script, a style or a font, see also
+[the next section](#a-change-of-a-script-a-style-or-a-font).
+
+An agent on an AI runner has no `kk`. It uses the last step of
+[With an agent](https://github.com/klokast/klokast-static#with-an-agent), with
+the name `static-site-sovi`.
+
+## A change of a script, a style or a font
+
+Cloudflare and the browsers keep these files for up to 4 hours. When you change
+one, increase the number in `?v=2` in `www/index.html`, `www/fr/index.html` and
+`www/style.css`, so that each visitor gets the new files at once.
+
 ## Fonts
 
 Both fonts have the SIL Open Font License 1.1; the licences are in `www/fonts/`.
@@ -36,12 +65,6 @@ Both fonts have the SIL Open Font License 1.1; the licences are in `www/fonts/`.
 - Frank Ruhl Libre: a subset.
 - Ox Text: a subset of Gentium Book Plus 6 by SIL. The licence reserves the name
   "Gentium" for the original, thus the subset has another name.
-
-## A change of a script, a style or a font
-
-Cloudflare and the browsers keep these files for up to 4 hours. When you change
-one, increase the number in `?v=2` in `www/index.html`, `www/fr/index.html` and
-`www/style.css`, so that each visitor gets the new files at once.
 
 ## Languages
 
